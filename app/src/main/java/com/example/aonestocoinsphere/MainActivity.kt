@@ -6,10 +6,16 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -18,8 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.example.aonestocoinsphere.models.coins
 import com.example.aonestocoinsphere.ui.theme.AOnestoCoinSphereTheme
 import com.example.aonestocoinsphere.ui.theme.Background
 import com.example.aonestocoinsphere.ui.theme.Surface
@@ -33,8 +42,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AOnestoCoinSphereTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    CoinScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -52,7 +60,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun CoinScreen(){
+fun CoinScreen(modifier: Modifier = Modifier){
 
     Column(
         modifier = Modifier
@@ -71,6 +79,8 @@ fun CoinScreen(){
                 text = "CoinSphere",
                 color = TextMain
             )
+
+            //Parte de las tarjetas
 
             Column(
                 modifier = Modifier
@@ -130,6 +140,49 @@ fun CoinScreen(){
                     style = MaterialTheme.typography.titleMedium
                 )
 
+            }
+
+            //Lista de Coins
+
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+
+            ) {
+                items(coins){coin ->
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = 10.dp)
+                            .background(color = Surface, shape = RoundedCornerShape(15.dp))
+                            .padding(horizontal = 16.dp, vertical = 18.dp)
+                    ) {
+
+
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                        ) {
+                            Row(
+                                modifier = Modifier
+
+                            ) {
+                                AsyncImage(
+                                    model = coin.image,
+                                    contentDescription = coin.coin,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(28.dp)
+                                        .clip(CircleShape)
+                                )
+                                Text(text = coin.coin)
+                                Text(text = coin.price)
+                            }
+
+                        }
+                    }
+                }
             }
 
 
